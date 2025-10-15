@@ -3,13 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game</title>
+    <title>Zombie Shooter</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Snake Game</h1>
-    <div id="score">Score: 0</div>
-    <canvas id="gameCanvas" width="400" height="400"></canvas>
-    <script src="script.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="game.js"></script>
+
+    <div id="main-menu">
+        <h1>Zombie Shooter</h1>
+        <p>Use WASD to move, Mouse to look, and Click to shoot.</p>
+        <p>Press 'B' to open the shop.</p>
+        <button id="start-button">Start Game</button>
+    </div>
+
+    <div id="ui" style="display: none;">
+        <div id="health">Health: 100</div>
+        <div id="wave">Wave: 1</div>
+        <div id="kills">Kills: 0</div>
+        <div id="currency">Money: $0</div>
+        <div id="ammo">Ammo: &infin;</div>
+    </div>
+
+    <div id="shop" style="display: none;">
+        <h2>Shop (Press B to close)</h2>
+        <div class="weapon-item">
+            <h3>Pistol</h3>
+            <p>A reliable sidearm. Price: $100</p>
+            <button id="buy-pistol">Buy</button>
+        </div>
+        <div class="weapon-item">
+            <h3>Rifle</h3>
+            <p>Higher damage and range. Price: $500</p>
+            <button id="buy-rifle">Buy</button>
+        </div>
+        <div class="weapon-item">
+            <h3>Melee</h3>
+            <p>For close encounters. Price: $50</p>
+            <button id="buy-melee">Buy</button>
+        </div>
+    </div>
+
+    <div id="game-over" style="display: none;">
+        <h1>Game Over</h1>
+        <p>You survived <span id="final-wave">0</span> waves and killed <span id="final-kills">0</span> zombies.</p>
+        <button id="restart-button">Restart</button>
+    </div>
 </body>
 </html>
